@@ -1,0 +1,10 @@
+package banco.exception;
+
+public class DepositoException extends Exception {
+
+    public DepositoException(String message) {
+        super(message);
+    }
+
+
+}
