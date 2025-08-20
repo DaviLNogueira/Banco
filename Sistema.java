@@ -39,6 +39,7 @@ public class Sistema {
             exibirMenu();
             opcao = lerInteiro();
             switch (opcao) {
+                //TODO : adicionar opcao de cadastrar usuário e chamar a função da Classe Banco
                 case 1 -> cadastrarConta();
                 case 2 -> buscarConta();
                 case 0 -> System.out.println("Sistema encerrado.");
@@ -68,6 +69,7 @@ public class Sistema {
 
             try {
                 if (opcao == 1 || opcao == 2) {
+                    //TODO : retirar informação de nome e buscar o usuario para vincular na conta
                     System.out.print("Digite o nome do cliente: ");
                     String nome = scanner.nextLine();
                     Conta conta = null;
@@ -127,6 +129,7 @@ public class Sistema {
         do {
             System.out.println("\n--- Acessar Conta ---");
             System.out.println("0 - Voltar para o menu principal.");
+            //TODO : buscar por numero CPF
             System.out.print("Número da conta: ");
             numero = lerInteiro();
 

@@ -9,10 +9,14 @@ import java.util.List;
 
 public abstract class Conta {
 
+
+    //TODO: 1° Substituir titular por uma classe que represente(Usuario)
     private String titular;
     private double saldo;
     private  int numero = 0;
     private static  int contador = 0;
+
+    //TODO : 2° Substituir por um arquivo
     private  List<Transacao> movimentacoes;
 
 
@@ -42,7 +46,9 @@ public abstract class Conta {
 
     public abstract void sacar(double valor) throws SacarException;
 
+    //TODO : registar a transação no arquivo, caso não exista crie o arquivo
     private void registrarTransacao(double valor, TipoTransacao tipo){
+
         Transacao transacao = new Transacao(valor, tipo, this.getSaldo());
         movimentacoes.addFirst(transacao);
     }
@@ -57,6 +63,8 @@ public abstract class Conta {
         this.registrarTransacao(valor, TipoTransacao.SAQUE);
     }
 
+
+    //TODO: chamar a função da BancodeDados, caso nãao exista apenas informar "Não há movimentações registradas"
     public void extrato(){
         System.out.println("═══════════════════ EXTRATO ═══════════════════");
         System.out.printf(this.toString());
