@@ -4,7 +4,7 @@ import banco.exception.DepositoException;
 import banco.exception.NomeInvalido;
 import banco.exception.SacarException;
 
-public class ContaCorrente extends Conta{
+public class ContaCorrente extends Conta implements RegistravelEmArquivo {
 
     private double limiteEmUso = 800;
 
@@ -57,5 +57,10 @@ public class ContaCorrente extends Conta{
         super.extrato();
         System.out.printf("Limite disponivel: R$ %.2f\n", this.getLimiteEmUso());
         System.out.printf("Limite aprovado: R$ %.2f\n", this.getLimiteAprovado());
+    }
+
+    @Override
+    public String gerarLinhaRegistro() {
+        return getNumero() + "," + getSaldo() + "," +getLimiteEmUso() + "," + getLimiteAprovado() ;
     }
 }

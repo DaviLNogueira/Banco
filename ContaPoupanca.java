@@ -5,7 +5,7 @@ import banco.exception.NomeInvalido;
 import banco.exception.SacarException;
 
 
-public class ContaPoupanca extends Conta{
+public class ContaPoupanca extends Conta {
     public ContaPoupanca(Usuario usuario) throws NomeInvalido {
         super(usuario);
     }
@@ -29,4 +29,8 @@ public class ContaPoupanca extends Conta{
     }
 
 
+    @Override
+    public String gerarLinhaRegistro() {
+        return String.format("%s,%s", getNumero(), getSaldo());
+    }
 }

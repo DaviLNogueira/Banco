@@ -1,6 +1,6 @@
 package banco;
 
-public class Usuario {
+public class Usuario implements RegistravelEmArquivo {
 
     private String cpf;
     private String nome;
@@ -21,6 +21,7 @@ public class Usuario {
         return nome;
     }
 
+
     public void setCpf(String cpf) {
         this.cpf = cpf;
     }
@@ -30,7 +31,7 @@ public class Usuario {
     }
 
     @Override
-    public String toString() {
+    public String gerarLinhaRegistro() {
         return cpf + ',' + nome;
     }
 }

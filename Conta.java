@@ -7,10 +7,10 @@ import banco.exception.SacarException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Conta {
+public abstract class Conta implements RegistravelEmArquivo {
 
 
-    //TODO: 1° Substituir titular por uma classe que represente(Usuario)
+    //TODO: 1° Substituir titular por uma classe que represente(Usuario) [ok]
     private Usuario usuario;
     private double saldo;
     private  int numero = 0;
@@ -27,13 +27,16 @@ public abstract class Conta {
         this.movimentacoes = new ArrayList<>();
     }
 
-
     public int getNumero() {
         return numero;
     }
 
     public double getSaldo() {
         return saldo;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
     }
 
     public abstract void depositar(double valor)  throws DepositoException;
@@ -56,7 +59,6 @@ public abstract class Conta {
         this.saldo -= valor;
         this.registrarTransacao(valor, TipoTransacao.SAQUE);
     }
-
 
     //TODO: chamar a função da BancodeDados, caso nãao exista apenas informar "Não há movimentações registradas"
     public void extrato(){
