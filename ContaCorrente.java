@@ -23,8 +23,8 @@ public class ContaCorrente extends Conta{
     }
 
 
-    public ContaCorrente(String titular) throws NomeInvalido {
-        super(titular);
+    public ContaCorrente(Usuario usuario)  throws NomeInvalido {
+        super(usuario);
     }
 
     public void depositar(double valor) throws DepositoException {

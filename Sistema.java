@@ -3,6 +3,7 @@ package banco;
 import banco.exception.DepositoException;
 import banco.exception.SacarException;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Sistema {
@@ -42,6 +43,7 @@ public class Sistema {
                 //TODO : adicionar opcao de cadastrar usuário e chamar a função da Classe Banco
                 case 1 -> cadastrarConta();
                 case 2 -> buscarConta();
+                case 3 -> cadastrarUsuario();
                 case 0 -> System.out.println("Sistema encerrado.");
                 default -> System.out.println("Opção inválida.");
             }
@@ -57,6 +59,17 @@ public class Sistema {
     }
 
 
+    private static void cadastrarUsuario() throws Exception {
+        System.out.print("Digite o CPF: ");
+        String cpf = scanner.nextLine();
+        System.out.print("Digite o nome: ");
+        String nome = scanner.nextLine();
+        Usuario usuario = new Usuario(nome, cpf);
+        banco.cadastrarUsuario(usuario);
+    }
+
+
+
     private static void cadastrarConta() throws Exception {
         int opcao;
         do {
@@ -69,18 +82,19 @@ public class Sistema {
 
             try {
                 if (opcao == 1 || opcao == 2) {
-                    //TODO : retirar informação de nome e buscar o usuario para vincular na conta
-                    System.out.print("Digite o nome do cliente: ");
-                    String nome = scanner.nextLine();
+                    System.out.print("Digite o CPF: ");
+                    String cpf = scanner.nextLine();
+                    Usuario usuario = banco.buscarUsuario(cpf);
+                    System.out.print(usuario);
                     Conta conta = null;
                     switch (opcao) {
-                        case 1 -> conta = new ContaPoupanca(nome);
-                        case 2 -> conta = new ContaCorrente(nome);
+                        case 1 -> conta = new ContaPoupanca(usuario);
+                        case 2 -> conta = new ContaCorrente(usuario);
                     }
                     banco.adicionarConta(conta);
                 }
             } catch (Exception e) {
-                System.out.println("Erro: " + e.getMessage());
+                System.out.println("Erro: " + e.getMessage() + e.getLocalizedMessage() + e.getCause() + Arrays.toString(e.getStackTrace()));
             }
         } while (opcao != 0);
     }

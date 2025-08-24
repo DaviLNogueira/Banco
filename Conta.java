@@ -11,7 +11,7 @@ public abstract class Conta {
 
 
     //TODO: 1° Substituir titular por uma classe que represente(Usuario)
-    private String titular;
+    private Usuario usuario;
     private double saldo;
     private  int numero = 0;
     private static  int contador = 0;
@@ -20,19 +20,13 @@ public abstract class Conta {
     private  List<Transacao> movimentacoes;
 
 
-    public Conta(String titular) throws NomeInvalido {
-        if(titular == null || titular.isBlank()){
-            throw new NomeInvalido("Titular com nome inválido");
-        }
-        this.titular = titular;
+    public Conta(Usuario usuario) throws NomeInvalido {
+        this.usuario = usuario;
         this.saldo = 0;
         this.numero = ++contador ;
         this.movimentacoes = new ArrayList<>();
     }
 
-    public String getTitular() {
-        return titular;
-    }
 
     public int getNumero() {
         return numero;
@@ -80,6 +74,6 @@ public abstract class Conta {
 
     @Override
     public String toString() {
-        return String.format("Titular: %s (Conta: %d)%n", titular, numero);
+        return String.format("%s,%s", getNumero(), getSaldo());
     }
 }

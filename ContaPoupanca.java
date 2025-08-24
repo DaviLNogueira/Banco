@@ -6,8 +6,8 @@ import banco.exception.SacarException;
 
 
 public class ContaPoupanca extends Conta{
-    public ContaPoupanca(String titular) throws NomeInvalido {
-        super(titular);
+    public ContaPoupanca(Usuario usuario) throws NomeInvalido {
+        super(usuario);
     }
 
     public void depositar(double valor) throws DepositoException {
